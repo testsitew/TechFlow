@@ -1,0 +1,23 @@
+{
+  "name": "TechPortal - Gestion d'Interventions",
+  "short_name": "TechPortal",
+  "description": "Système de gestion des interventions techniques",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "https://api.dicebear.com/7.x/shapes/svg?seed=tech&backgroundColor=2563eb",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "https://api.dicebear.com/7.x/shapes/svg?seed=tech&backgroundColor=2563eb",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

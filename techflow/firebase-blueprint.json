@@ -1,0 +1,85 @@
+{
+  "entities": {
+    "Ticket": {
+      "title": "Ticket",
+      "description": "An intervention ticket in the system",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "in_progress", "completed", "cancelled"] },
+        "priority": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "technicianId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "completedAt": { "type": "string", "format": "date-time" },
+        "location": { "type": "string" },
+        "category": { "type": "string" },
+        "clientName": { "type": "string" },
+        "clientPhone": { "type": "string" },
+        "address": { "type": "string" },
+        "accountNumber": { "type": "string" },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "clientRequest": { "type": "string" },
+        "assignmentDate": { "type": "string", "format": "date" },
+        "dueDate": { "type": "string", "format": "date" }
+      },
+      "required": ["title", "status", "priority", "createdAt"]
+    },
+    "Technician": {
+      "title": "Technician",
+      "description": "A field technician",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "specialty": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "on_break", "inactive"] },
+        "email": { "type": "string", "format": "email" }
+      },
+      "required": ["name", "status", "email"]
+    },
+    "User": {
+      "title": "User",
+      "description": "App user for authentication and role management",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "username": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "technician", "coordinator"] },
+        "name": { "type": "string" }
+      },
+      "required": ["username", "role", "name"]
+    },
+    "Stats": {
+      "title": "DashboardStats",
+      "description": "Aggregated statistics for the dashboard",
+      "type": "object",
+      "properties": {
+        "totalTickets": { "type": "number" },
+        "openTickets": { "type": "number" },
+        "inProgressTickets": { "type": "number" },
+        "completedTickets": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/tickets/{ticketId}": {
+      "schema": "Ticket",
+      "description": "Global list of intervention tickets"
+    },
+    "/technicians/{technicianId}": {
+      "schema": "Technician",
+      "description": "List of all technicians"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and permissions"
+    },
+    "/stats/dashboard": {
+      "schema": "Stats",
+      "description": "Singleton document for global stats"
+    }
+  }
+}
